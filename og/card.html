@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+@font-face{font-family:'Nyght';src:url('../assets/fonts/NyghtSerif-LightItalic.woff2') format('woff2');font-style:italic;font-weight:300}
+@font-face{font-family:'InterV';src:url('../assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#0d0c0b;--bone:#efebe3;--bone-dim:rgba(239,235,227,.6);--lime:#d9fa87;--orange:#f56002;--line:rgba(239,235,227,.14)}
+body{background:#000}
+.card{width:1200px;height:630px;position:relative;overflow:hidden;background:var(--ink);font-family:'InterV',sans-serif;color:var(--bone)}
+.bg{position:absolute;inset:0;background:url('../assets/video/studio-poster.jpg') center 38%/cover;transform:scale(1.02)}
+.scrim{position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(13,12,11,.94) 0%,rgba(13,12,11,.82) 38%,rgba(13,12,11,.34) 66%,rgba(13,12,11,.14) 100%),
+  linear-gradient(0deg,rgba(13,12,11,.7),transparent 55%),
+  radial-gradient(70% 60% at 18% 46%,rgba(217,250,135,.06),transparent 60%)}
+.grain{position:absolute;inset:0;opacity:.045;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* logo */
+.logo{position:absolute;top:52px;left:64px;display:flex;align-items:center;gap:12px;z-index:3}
+.mk{display:inline-flex;align-items:flex-end;gap:4px;height:30px}
+.mk i{width:5px;border-radius:2px}
+.mk i:nth-child(1){height:58%;background:#f56002}
+.mk i:nth-child(2){height:100%;background:#8a6cf0}
+.mk i:nth-child(3){height:78%;background:#d9fa87}
+.mk i:nth-child(4){height:44%;background:#efebe3}
+.logo b{font-weight:600;font-size:30px;letter-spacing:-.01em}
+
+/* headline */
+.head{position:absolute;left:64px;top:50%;transform:translateY(-50%);z-index:3;max-width:640px}
+.are{font-family:'Nyght',serif;font-style:italic;font-weight:300;font-size:54px;color:var(--bone);margin-bottom:4px}
+.big{font-weight:800;font-size:112px;line-height:.9;letter-spacing:-.02em;text-transform:uppercase;color:var(--lime)}
+.big .tm{font-size:.26em;vertical-align:super;font-weight:600;margin-left:.04em}
+.big .q{color:var(--bone);margin-left:.1em}
+
+/* readiness widget */
+.w{position:absolute;right:52px;bottom:52px;z-index:3;width:520px;
+  background:linear-gradient(158deg,rgba(30,26,21,.82),rgba(13,12,11,.86));
+  border:1px solid var(--line);border-radius:22px;padding:26px 30px;
+  box-shadow:0 30px 70px -30px rgba(0,0,0,.7),inset 0 1px 0 rgba(239,235,227,.05)}
+.w__t{font-size:20px;font-weight:600;letter-spacing:-.01em;margin-bottom:18px}
+.w__row{display:flex;align-items:center;gap:22px}
+.dial{position:relative;width:132px;height:132px;flex:none}
+.dial svg{transform:rotate(-90deg)}
+.dial .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dial .num b{font-family:'Nyght',serif;font-style:italic;font-size:40px;line-height:1;color:var(--bone)}
+.dial .num span{font-size:11px;letter-spacing:.04em;color:var(--lime);font-weight:600;margin-top:2px}
+.list{flex:1;display:flex;flex-direction:column}
+.li{display:flex;align-items:center;gap:11px;padding:9px 0;border-top:1px solid var(--line)}
+.li:first-child{border-top:0}
+.ic{width:20px;height:20px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.ic.ok{background:rgba(217,250,135,.16)}
+.ic.warn{background:rgba(245,96,2,.16)}
+.ic svg{width:12px;height:12px}
+.li .lab{flex:1;font-size:15px;color:var(--bone)}
+.li .st{font-size:12px;font-weight:600;letter-spacing:.02em}
+.st.ok{color:var(--lime)}
+.st.warn{color:var(--orange)}
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <div class="bg"></div>
+  <div class="scrim"></div>
+  <div class="grain"></div>
+
+  <div class="logo"><span class="mk"><i></i><i></i><i></i><i></i></span><b>team</b></div>
+
+  <div class="head">
+    <div class="are">Are you</div>
+    <div class="big">Release-<br>Ready<span class="tm">™</span><span class="q">?</span></div>
+  </div>
+
+  <div class="w">
+    <div class="w__t">Your Release Readiness</div>
+    <div class="w__row">
+      <div class="dial">
+        <svg viewBox="0 0 132 132">
+          <circle cx="66" cy="66" r="56" fill="none" stroke="rgba(239,235,227,.14)" stroke-width="8"/>
+          <circle cx="66" cy="66" r="56" fill="none" stroke="#d9fa87" stroke-width="8" stroke-linecap="round"
+            stroke-dasharray="351.9" stroke-dashoffset="63.3"/>
+        </svg>
+        <div class="num"><b>82%</b><span>Release-Ready™</span></div>
+      </div>
+      <div class="list">
+        <div class="li"><span class="ic ok"><svg viewBox="0 0 24 24" fill="none" stroke="#d9fa87" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span><span class="lab">Pre-Release</span><span class="st ok">Complete</span></div>
+        <div class="li"><span class="ic ok"><svg viewBox="0 0 24 24" fill="none" stroke="#d9fa87" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span><span class="lab">Distribution</span><span class="st ok">Complete</span></div>
+        <div class="li"><span class="ic warn"><svg viewBox="0 0 24 24" fill="none" stroke="#f56002" stroke-width="3" stroke-linecap="round"><path d="M12 7v6"/><circle cx="12" cy="17" r=".5" fill="#f56002" stroke="none"/><path d="M12 16.6v.4"/></svg></span><span class="lab">Marketing</span><span class="st warn">Needs attention</span></div>
+        <div class="li"><span class="ic warn"><svg viewBox="0 0 24 24" fill="none" stroke="#f56002" stroke-width="3" stroke-linecap="round"><path d="M12 7v6"/><path d="M12 16.6v.4"/></svg></span><span class="lab">Assets &amp; Metadata</span><span class="st warn">Needs attention</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
