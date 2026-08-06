@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Are you Release-Ready™? — a free tool by Team</title>
+<meta name="description" content="A free tool from Team. Score how ready your upcoming release really is — the 90% behind the song that decides whether it lands — and see exactly what to fix.">
+<link rel="preload" href="assets/fonts/NyghtSerif-LightItalic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tool.css">
+</head>
+<body>
+<div class="shell on-splash" id="shell">
+
+  <header class="shell__head" id="head">
+    <a class="brand" href="https://teamrollouts.com" target="_blank" rel="noopener" aria-label="Team — teamrollouts.com">
+      <img class="brand__logo" src="assets/brand/team-logo-bone.svg" alt="Team" width="62" height="21">
+    </a>
+    <div class="head__right">
+      <span class="head__tool">Release-Ready<span class="tm">™</span></span>
+      <button class="reset" id="reset" hidden aria-label="Start over">↺ Reset</button>
+    </div>
+  </header>
+
+  <main class="shell__body" id="body">
+    <div class="stage">
+
+      <!-- ═══ SPLASH ═══ -->
+      <section class="screen splash is-live" id="splash">
+        <div class="splashbg" aria-hidden="true">
+          <video class="splashvid" autoplay muted loop playsinline preload="auto" poster="assets/video/studio-poster.jpg">
+            <source src="assets/video/studio.mp4" type="video/mp4">
+          </video>
+          <div class="splashscrim"></div>
+          <div class="splashgrain"></div>
+        </div>
+        <div class="splash__in">
+          <p class="eyebrow" data-rv>A free tool by <a class="ey-link" href="https://teamrollouts.com" target="_blank" rel="noopener">Team</a></p>
+          <h1 data-rv>Are you <em>Release-Ready</em><span class="tm tm--h">™</span>?</h1>
+          <p class="lede" data-rv>The success of every release rests on the 90% nobody sees: the plan, the files, the deadlines, the roll&#8288;-&#8288;out. See how your upcoming release scores, and what you need to do to get it back on track in this free interactive tool from Team.</p>
+          <div class="splash__cta" data-rv>
+            <button class="btn btn--lg" id="begin">Get started <span class="arr">→</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ SETUP ═══ -->
+      <section class="screen setup" id="setup" hidden>
+        <p class="eyebrow" data-rv>The upcoming release</p>
+        <h2 data-rv>Which release are we <em>checking</em>?</h2>
+        <p class="lede sm" data-rv>This tool is for a release you're planning — a single, EP or album that hasn't dropped yet.</p>
+        <div class="field" data-rv>
+          <label for="rname">Release name <span class="lblopt">(optional)</span></label>
+          <input id="rname" type="text" placeholder="e.g. Midnight Static" maxlength="48" autocomplete="off">
+        </div>
+        <div class="field" data-rv>
+          <label>When does it come out?</label>
+          <div class="chips" id="timing">
+            <button class="chip" data-w="2">In under 2 weeks</button>
+            <button class="chip" data-w="4">2–6 weeks</button>
+            <button class="chip" data-w="9">6–12 weeks</button>
+            <button class="chip" data-w="16">3+ months</button>
+            <button class="chip" data-w="-1">No date set yet</button>
+          </div>
+        </div>
+        <div class="navbar" data-rv>
+          <button class="nav-back" id="setupBack">← Back</button>
+          <button class="btn nav-next" id="setupNext" disabled>Start the check <span class="arr">→</span></button>
+        </div>
+      </section>
+
+      <!-- ═══ QUIZ ═══ -->
+      <section class="screen quiz" id="quiz" hidden>
+        <div class="meter" data-rv>
+          <div class="meter__row">
+            <span class="meter__pillar-lab" id="qPillarLab">The plan</span>
+            <span class="meter__step" id="qStep">0% complete</span>
+          </div>
+          <div class="meter__bar"><i id="meterFill"></i></div>
+        </div>
+        <div class="q">
+          <h2 class="q__text" id="qText"></h2>
+          <p class="q__hint" id="qHint"></p>
+          <div class="opts" id="opts">
+            <button class="opt" data-v="1"><i></i><span>Done — sorted</span></button>
+            <button class="opt" data-v="0.5"><i></i><span>In progress</span></button>
+            <button class="opt" data-v="0"><i></i><span>Not yet</span></button>
+          </div>
+        </div>
+        <div class="navbar" data-rv>
+          <button class="nav-back" id="qBack">← Back</button>
+          <button class="btn nav-next" id="qNext" disabled>Next <span class="arr">→</span></button>
+        </div>
+      </section>
+
+      <!-- ═══ CAPTURE ═══ -->
+      <section class="screen capture" id="capture" hidden>
+        <div class="capcenter">
+          <h2 class="cap-h" data-rv>Reveal your score</h2>
+          <div class="field cap-field" data-rv><label for="cname">First name</label><input id="cname" type="text" placeholder="Your name" maxlength="40" autocomplete="given-name"></div>
+          <div class="field cap-field" data-rv><label for="cemail">Email</label><input id="cemail" type="email" placeholder="you@email.com" maxlength="120" autocomplete="email"></div>
+          <input id="hp" type="text" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn nav-next cap-reveal" id="capNext" data-rv disabled>Reveal my score <span class="arr">→</span></button>
+          <button class="skiplink cap-skip" id="capSkip" data-rv>Skip — just show my results</button>
+        </div>
+        <div class="capbottom" data-rv>
+          <button class="nav-back" id="capBack">← Back</button>
+          <p class="cap-privacy"><i class="lock"></i>Your data is never shared with anyone else.</p>
+        </div>
+      </section>
+
+      <!-- ═══ RESULT ═══ -->
+      <section class="screen result" id="result" hidden>
+        <h2 class="res-title" data-rv>Here's your <em>Release Readiness Score</em>.</h2>
+        <div class="scorecard" data-rv>
+          <div class="dial">
+            <svg viewBox="0 0 160 160">
+              <defs>
+                <linearGradient id="dialGrad" x1="0" y1="1" x2="1" y2="0">
+                  <stop offset="0" class="dg0" stop-color="#9fe06a"/>
+                  <stop offset="1" class="dg1" stop-color="#d9fa87"/>
+                </linearGradient>
+              </defs>
+              <circle class="dial__track" cx="80" cy="80" r="68"/>
+              <circle class="dial__fill" id="dialFill" cx="80" cy="80" r="68"/>
+            </svg>
+            <div class="dial__num"><b id="scoreNum">0</b><span>/ 100</span></div>
+          </div>
+          <div class="res-head">
+            <span class="res-days" id="resDays"></span>
+            <div class="res-label" id="resLabel"></div>
+            <p class="res-ctx" id="resCtx"></p>
+          </div>
+        </div>
+
+        <div class="bars" id="bars" data-rv></div>
+
+        <div class="reveal-box" data-rv>
+          <div class="reveal-box__hd"><b>Here's the 90% <em>behind it.</em></b><p id="revealSub"></p></div>
+          <div class="gaps" id="gaps"></div>
+        </div>
+
+        <div class="next" data-rv>
+          <h3 id="nextTitle">Our top 3 recommendations</h3>
+          <div class="tasks" id="nextList"></div>
+        </div>
+
+        <div class="cardblk" data-rv>
+          <canvas id="cardCanvas" class="cardblk__cv" width="1080" height="1350" aria-label="Your score card"></canvas>
+          <div class="cardblk__meta">
+            <h3>Download your scorecard</h3>
+            <p>Get your Release-Ready™ score to post or share anywhere.</p>
+            <button class="btn btn--ghost sm" id="cardDl">Download image <span class="dl">↓</span></button>
+          </div>
+        </div>
+
+        <div class="cta" data-rv>
+          <h2>Don't just score it. <em>Run it.</em></h2>
+          <p>Join Team for free today and make every rollout Release-Ready™.</p>
+          <a class="btn btn--lg" id="ctaStart" href="#" target="_blank" rel="noopener">Start free with Team <span class="arr">→</span></a>
+          <div class="share">
+            <span class="share__lab">Know someone with a release coming?</span>
+            <div class="share__row">
+              <button class="btn btn--ghost sm" id="shareBtn">Share with a friend</button>
+              <button class="btn btn--ghost sm" id="copyBtn">Copy link</button>
+            </div>
+          </div>
+        </div>
+        <button class="nav-back center" id="restart" data-rv>↺ Score another release</button>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- sticky convert bar (result only) -->
+  <div class="stick" id="stick" hidden>
+    <div class="stick__l">
+      <span class="stick__score" id="stickScore">—</span>
+      <span class="stick__lab">Turn this score into a live plan</span>
+    </div>
+    <a class="btn stick__btn" id="stickCta" href="#" target="_blank" rel="noopener">Start free with Team <span class="arr">→</span></a>
+  </div>
+
+  <footer class="shell__foot" id="foot" hidden>
+    <span class="foot__tag">Behind every release</span>
+    <a class="foot__link" href="https://teamrollouts.com" target="_blank" rel="noopener">teamrollouts.com&nbsp;→</a>
+  </footer>
+
+  <!-- access gate (temporary private-preview lock) -->
+  <div class="gate" id="gate">
+    <div class="gate__in">
+      <span class="gate__lock" aria-hidden="true"></span>
+      <p class="eyebrow">Private preview</p>
+      <form class="gate__form" id="gateForm" autocomplete="off">
+        <input class="gate__input" type="password" id="gatePw" placeholder="Password" autocomplete="off" aria-label="Access password">
+        <button class="btn gate__btn" type="submit">Enter <span class="arr">→</span></button>
+      </form>
+      <p class="gate__err" id="gateErr">Incorrect password — try again.</p>
+    </div>
+  </div>
+
+  <!-- share sheet -->
+  <div class="sharem" id="sharem" hidden>
+    <div class="sharem__scrim" id="sharemScrim"></div>
+    <div class="sharem__toast" id="sharemToast"></div>
+    <div class="sharem__card" role="dialog" aria-modal="true" aria-label="Share Release-Ready™">
+      <div class="sharem__hd">
+        <span>Share Release-Ready<span class="tm">™</span></span>
+        <button class="sharem__x" id="sharemX" aria-label="Close">✕</button>
+      </div>
+      <p class="sharem__sub">Know someone with a release coming? Send them the tool.</p>
+      <div class="sharem__grid" id="sharemGrid"></div>
+      <button class="sharem__copy" id="sharemCopy"><span class="ci"></span>Copy message &amp; link</button>
+    </div>
+  </div>
+
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>
