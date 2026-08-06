@@ -59,18 +59,34 @@
   /* ── splash ── */
   $('#begin').addEventListener('click',function(){show('form');});
 
-  /* ── setup inputs ── */
+  /* ── optional details ── */
   $('#rname').addEventListener('input',function(){st.release=this.value.trim();});
-  $('#timing').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;
-    [].forEach.call(this.children,function(c){c.classList.toggle('on',c===b);});st.weeks=parseInt(b.dataset.w,10);});
 
   /* ── the single-screen questionnaire ── */
   function renderForm(){
     var wrap=$('#qlist');wrap.innerHTML='';
+    // Q1 — release date (required context; not scored)
+    var drow=document.createElement('div');drow.className='qrow qrow--date';
+    drow.innerHTML=
+      '<div class="qrow__top"><span class="qrow__n">1</span><h3 class="qrow__q">When does your release come out?</h3></div>'+
+      '<div class="qopts qopts--date" id="timing">'+
+        '<button class="qopt" type="button" data-w="2"><i></i>Under 2 weeks</button>'+
+        '<button class="qopt" type="button" data-w="4"><i></i>2–6 weeks</button>'+
+        '<button class="qopt" type="button" data-w="9"><i></i>6–12 weeks</button>'+
+        '<button class="qopt" type="button" data-w="16"><i></i>3+ months</button>'+
+        '<button class="qopt" type="button" data-w="-1"><i></i>No date yet</button>'+
+      '</div>';
+    wrap.appendChild(drow);
+    var chips=drow.querySelectorAll('.qopt');
+    [].forEach.call(chips,function(c){c.addEventListener('click',function(){
+      [].forEach.call(chips,function(x){x.classList.toggle('on',x===c);});
+      st.weeks=parseInt(c.dataset.w,10);updateProgress();
+    });});
+    // Q2..Q7 — the six scored questions
     Q.forEach(function(q,i){
       var row=document.createElement('div');row.className='qrow';
       row.innerHTML=
-        '<div class="qrow__top"><span class="qrow__n">'+(i+1)+'</span><h3 class="qrow__q">'+q.t+'</h3></div>'+
+        '<div class="qrow__top"><span class="qrow__n">'+(i+2)+'</span><h3 class="qrow__q">'+q.t+'</h3></div>'+
         '<div class="qopts" role="radiogroup">'+
           '<button class="qopt" type="button" data-v="1"><i></i>Done</button>'+
           '<button class="qopt" type="button" data-v="0.5"><i></i>In progress</button>'+
@@ -88,16 +104,17 @@
     });
   }
   function updateProgress(){
-    var answered=st.ans.filter(function(a){return a!==null;}).length;
-    $('#fProg').textContent=answered+' / '+Q.length;
+    var total=Q.length+1; // 6 questions + the release date
+    var answered=(st.weeks!==null?1:0)+st.ans.filter(function(a){return a!==null;}).length;
+    $('#fProg').textContent=answered+' / '+total;
     $('#fLab').textContent='answered';
-    var done=(answered===Q.length);
+    var done=(answered===total);
     $('#seeResults').disabled=!done;
     var note=document.querySelector('.form__note');
-    if(note){note.textContent=done?'You’re all set — reveal your score.':'Answer all six to reveal your Release Readiness Score.';note.classList.toggle('ready',done);}
+    if(note){note.textContent=done?'You’re all set — reveal your score.':'Answer all questions to calculate your Release Readiness.';note.classList.toggle('ready',done);}
   }
   $('#seeResults').addEventListener('click',function(){
-    if(st.ans.some(function(a){return a===null;}))return;
+    if(st.weeks===null||st.ans.some(function(a){return a===null;}))return;
     st.name=$('#cname').value.trim();st.email=$('#cemail').value.trim();
     var R=computeResult();submitCRM(R);showResult(R);
   });
@@ -127,7 +144,8 @@
     animateNum($('#scoreNum'),0,R.score,1200);
     $('#resLabel').textContent=R.band.l;$('#resLabel').style.color=R.band.col;
     $('#resCtx').textContent=R.band.c;
-    $('#resDays').textContent=(TIMING[st.weeks]||'')+(st.release?(' · '+st.release):'');
+    var meta=[];if(TIMING[st.weeks])meta.push(TIMING[st.weeks]);if(st.release)meta.push(st.release);
+    $('#resDays').textContent=meta.join(' · ');$('#resDays').style.display=meta.length?'':'none';
 
     var barsEl=$('#bars');barsEl.innerHTML='';
     Object.keys(PILLARS).forEach(function(k){
@@ -275,7 +293,6 @@
   function reset(){
     st={release:'',weeks:null,name:'',email:'',ans:new Array(Q.length).fill(null)};
     $('#rname').value='';$('#cname').value='';$('#cemail').value='';
-    [].forEach.call($('#timing').children,function(c){c.classList.remove('on');});
     $('#dialFill').style.strokeDashoffset=427;
     renderForm();updateProgress();show('splash');
   }
