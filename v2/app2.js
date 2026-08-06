@@ -70,11 +70,11 @@
     drow.innerHTML=
       '<div class="qrow__top"><span class="qrow__n">1</span><h3 class="qrow__q">When does your release come out?</h3></div>'+
       '<div class="qopts qopts--date" id="timing">'+
-        '<button class="qopt" type="button" data-w="2"><i></i>Under 2 weeks</button>'+
-        '<button class="qopt" type="button" data-w="4"><i></i>2–6 weeks</button>'+
-        '<button class="qopt" type="button" data-w="9"><i></i>6–12 weeks</button>'+
-        '<button class="qopt" type="button" data-w="16"><i></i>3+ months</button>'+
-        '<button class="qopt" type="button" data-w="-1"><i></i>No date yet</button>'+
+        '<button class="qopt" type="button" data-w="2"><i></i><span class="dt">Under 2<br>weeks</span></button>'+
+        '<button class="qopt" type="button" data-w="4"><i></i><span class="dt">2–6<br>weeks</span></button>'+
+        '<button class="qopt" type="button" data-w="9"><i></i><span class="dt">6–12<br>weeks</span></button>'+
+        '<button class="qopt" type="button" data-w="16"><i></i><span class="dt">3+<br>months</span></button>'+
+        '<button class="qopt" type="button" data-w="-1"><i></i><span class="dt">No date<br>yet</span></button>'+
       '</div>';
     wrap.appendChild(drow);
     var chips=drow.querySelectorAll('.qopt');

@@ -25,7 +25,7 @@
 .qrow{padding:1.4rem 0;border-top:1px solid var(--line)}
 .qrow:first-child{border-top:0;padding-top:.4rem}
 .qrow__top{display:flex;gap:.9rem;align-items:baseline}
-.qrow__n{font-family:var(--font-serif);font-style:italic;font-size:1.3rem;color:var(--lime);line-height:1;flex:none;min-width:1.1rem}
+.qrow__n{font-family:var(--font-serif);font-style:normal;font-size:1.35rem;color:var(--lime);line-height:1;flex:none;min-width:1.1rem}
 .qrow__q{font-family:var(--font-serif);font-weight:300;font-size:clamp(1.2rem,2.7vw,1.55rem);line-height:1.16;letter-spacing:-.01em;margin:0}
 .qopts{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;margin:.95rem 0 0;padding-left:2rem}
 .qopt{display:flex;align-items:center;justify-content:center;gap:.5rem;text-align:center;background:var(--ink);border:1px solid var(--line);border-radius:12px;padding:.72rem .6rem;color:var(--bone-dim);font-size:.92rem;font-weight:500;cursor:pointer;transition:.18s var(--ease)}
@@ -36,8 +36,13 @@
 .qopt.on i::after{content:'';position:absolute;inset:3px;border-radius:50%;background:var(--lime)}
 @media(max-width:440px){.qopts{gap:.4rem;padding-left:0}.qopt{flex-direction:row;font-size:.84rem;padding:.6rem .4rem}.qopt i{width:13px;height:13px}}
 
-/* date question (Q1) — same .qopt pills as the other questions, full-width */
-.qopts--date{grid-template-columns:repeat(auto-fit,minmax(7.5rem,1fr));margin-top:1.25rem}
+/* date question (Q1) — same .qopt pills as the other questions, full-width;
+   labels forced to a uniform two lines so every tile is the same height */
+.qopts--date{grid-template-columns:repeat(5,1fr);margin-top:1.25rem}
+.qopts--date .qopt{padding:.66rem .4rem;gap:.45rem}
+.qopts--date .dt{line-height:1.16;text-align:center}
+@media(max-width:520px){.qopts--date{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:380px){.qopts--date{grid-template-columns:repeat(2,1fr)}}
 
 /* motivating micro-message (appears when answer < done) */
 .qmsg{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .35s var(--ease),opacity .35s var(--ease),margin .35s var(--ease);margin-top:0;padding-left:2rem}
@@ -55,5 +60,5 @@
 
 /* sticky form bar — mirrors the results sticky bar */
 .formbar[hidden]{display:none}
-.formbar .stick__score{font-family:var(--font-serif);font-style:italic;font-size:1.7rem;color:var(--lime)}
+.formbar .stick__score{font-family:var(--font-serif);font-style:normal;font-size:1.7rem;color:var(--lime)}
 .formbar .btn:disabled{opacity:.32}
